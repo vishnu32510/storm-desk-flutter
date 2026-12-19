@@ -104,6 +104,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload to Google Play via Fastlane
+        id: play_upload
         working-directory: android
         env:
           PLAY_JSON_B64: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON_B64 }}
@@ -114,6 +115,7 @@ jobs:
               echo "Missing PLAY_SERVICE_ACCOUNT_JSON_B64 secret" >&2
               exit 1
             fi
+            echo "uploaded=false" >> "$GITHUB_OUTPUT"
             echo "PLAY_SERVICE_ACCOUNT_JSON_B64 not set yet — skipping Play Store upload."
             echo "Download storm-desk-release-aab from workflow artifacts for initial Play Console upload, then add PLAY_SERVICE_ACCOUNT_JSON_B64."
             exit 0
@@ -126,9 +128,10 @@ jobs:
           else
             bundle exec fastlane production
           fi
+          echo "uploaded=true" >> "$GITHUB_OUTPUT"
 
       - name: Tag Release
-        if: success() && secrets.PLAY_SERVICE_ACCOUNT_JSON_B64 != ''
+        if: success() && steps.play_upload.outputs.uploaded == 'true'
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
           TIMESTAMP=$(date +'%Y%m%d%H%M%S')

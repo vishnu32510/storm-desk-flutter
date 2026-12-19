@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -382,10 +383,17 @@ class _TurnCardState extends State<_TurnCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Answer text
-        SelectableText(
-          resp.answer,
-          style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+        // Answer text (Markdown bold, bullets, inline code, and clickable SD-XXXX IDs)
+        SelectableText.rich(
+          buildMarkdownAnswerSpan(
+            resp.answer,
+            baseStyle:
+                theme.textTheme.bodyMedium?.copyWith(height: 1.48) ??
+                const TextStyle(height: 1.48),
+            accentColor: colors.primary,
+            codeBgColor: colors.surfaceContainerHighest,
+            onTapReportId: widget.onOpenReportId,
+          ),
         ),
 
         // Verbatim source chips
@@ -539,4 +547,106 @@ class _TurnCardState extends State<_TurnCard> {
     final q = quote.replaceAll('\n', ' ').trim();
     return q.length <= 48 ? q : '${q.substring(0, 47)}…';
   }
+}
+
+final RegExp _markdownTokenRe = RegExp(
+  r'\*\*(.+?)\*\*|`([^`]+)`|\*(?!\s)(.+?)(?<!\s)\*|\b(SD-\d{3,})\b',
+);
+
+/// Renders lightweight Markdown (`**bold**`, `*italic*`, `` `code` ``, bullet lists,
+/// headings) and clickable `SD-XXXX` report IDs as a styled [TextSpan].
+TextSpan buildMarkdownAnswerSpan(
+  String raw, {
+  required TextStyle baseStyle,
+  required Color accentColor,
+  required Color codeBgColor,
+  ValueChanged<String>? onTapReportId,
+}) {
+  final lines = raw.replaceAll('\r\n', '\n').split('\n');
+  final children = <InlineSpan>[];
+
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+    final bulletMatch = RegExp(r'^\s*[-*]\s+').firstMatch(line);
+    final headingMatch = RegExp(r'^\s*#{1,4}\s+').firstMatch(line);
+    var lineStyle = baseStyle;
+
+    if (bulletMatch != null) {
+      children.add(
+        TextSpan(
+          text: '•  ',
+          style: baseStyle.copyWith(
+            fontWeight: FontWeight.w700,
+            color: accentColor,
+          ),
+        ),
+      );
+      line = line.substring(bulletMatch.end);
+    } else if (headingMatch != null) {
+      line = line.substring(headingMatch.end);
+      lineStyle = baseStyle.copyWith(fontWeight: FontWeight.w700);
+    }
+
+    var cursor = 0;
+    for (final match in _markdownTokenRe.allMatches(line)) {
+      if (match.start > cursor) {
+        children.add(
+          TextSpan(text: line.substring(cursor, match.start), style: lineStyle),
+        );
+      }
+
+      if (match.group(1) != null) {
+        children.add(
+          TextSpan(
+            text: match.group(1),
+            style: lineStyle.copyWith(fontWeight: FontWeight.w700),
+          ),
+        );
+      } else if (match.group(2) != null) {
+        children.add(
+          TextSpan(
+            text: ' ${match.group(2)} ',
+            style: lineStyle.copyWith(
+              fontFamily: 'monospace',
+              fontSize: (lineStyle.fontSize ?? 14) - 1,
+              backgroundColor: codeBgColor,
+            ),
+          ),
+        );
+      } else if (match.group(3) != null) {
+        children.add(
+          TextSpan(
+            text: match.group(3),
+            style: lineStyle.copyWith(fontStyle: FontStyle.italic),
+          ),
+        );
+      } else if (match.group(4) != null) {
+        final reportId = match.group(4)!;
+        children.add(
+          TextSpan(
+            text: reportId,
+            style: lineStyle.copyWith(
+              color: accentColor,
+              fontWeight: FontWeight.w700,
+              decoration: TextDecoration.underline,
+            ),
+            recognizer: onTapReportId == null
+                ? null
+                : (TapGestureRecognizer()
+                    ..onTap = () => onTapReportId(reportId)),
+          ),
+        );
+      }
+      cursor = match.end;
+    }
+
+    if (cursor < line.length) {
+      children.add(TextSpan(text: line.substring(cursor), style: lineStyle));
+    }
+    if (i < lines.length - 1) {
+      children.add(const TextSpan(text: '\n'));
+    }
+  }
+
+  return TextSpan(style: baseStyle, children: children);
 }

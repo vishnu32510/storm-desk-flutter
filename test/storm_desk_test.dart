@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:storm_desk_flutter/core/config/app_constants.dart';
 import 'package:storm_desk_flutter/core/theme/storm_desk_theme.dart';
 import 'package:storm_desk_flutter/features/storm/models/storm_models.dart';
+import 'package:storm_desk_flutter/features/storm/widgets/chat_tab.dart';
 import 'package:storm_desk_flutter/features/storm/widgets/report_detail_sheet.dart';
 
 void main() {
@@ -75,6 +76,22 @@ void main() {
         'EF4 tornado caused',
         r'$105 million',
       ]);
+    });
+  });
+
+  group('Markdown answer rendering', () {
+    test('strips ** and * bullets and formats bold + SD IDs cleanly', () {
+      final span = buildMarkdownAnswerSpan(
+        'Specifically, I can:\n* **Locate events:** Check SD-0023 and `hail_size_in`.',
+        baseStyle: const TextStyle(fontSize: 14),
+        accentColor: Colors.blue,
+        codeBgColor: Colors.grey,
+      );
+      final plain = span.toPlainText();
+      expect(plain, isNot(contains('**')));
+      expect(plain, contains('•  Locate events:'));
+      expect(plain, contains('SD-0023'));
+      expect(plain, contains('hail_size_in'));
     });
   });
 }

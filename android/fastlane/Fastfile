@@ -19,9 +19,11 @@ end
 platform :android do
   desc "Build release AAB and upload to Google Play Internal testing track."
   lane :internal do
-    Dir.chdir(repo_root) do
-      sh("flutter pub get")
-      sh("flutter build appbundle --release")
+    unless File.file?(release_aab)
+      Dir.chdir(repo_root) do
+        sh("flutter pub get")
+        sh("flutter build appbundle --release")
+      end
     end
 
     UI.user_error!("AAB not found — configure release signing in android/app/build.gradle.kts") unless File.file?(release_aab)
@@ -38,9 +40,11 @@ platform :android do
 
   desc "Build release AAB and upload to Google Play Production (10% gradual rollout)."
   lane :production do
-    Dir.chdir(repo_root) do
-      sh("flutter pub get")
-      sh("flutter build appbundle --release")
+    unless File.file?(release_aab)
+      Dir.chdir(repo_root) do
+        sh("flutter pub get")
+        sh("flutter build appbundle --release")
+      end
     end
 
     UI.user_error!("AAB not found — configure release signing in android/app/build.gradle.kts") unless File.file?(release_aab)

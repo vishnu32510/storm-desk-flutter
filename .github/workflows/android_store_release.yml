@@ -63,15 +63,13 @@ jobs:
             cp .env.example .env
           fi
 
-      - name: Validate Android release secrets
+      - name: Validate Android signing secrets
         env:
-          PLAY_JSON_B64: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON_B64 }}
           KS_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}
           SP: ${{ secrets.ANDROID_STORE_PASSWORD }}
           KP: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          test -n "$PLAY_JSON_B64" || (echo "Missing PLAY_SERVICE_ACCOUNT_JSON_B64" && exit 1)
           test -n "$KS_B64" || (echo "Missing ANDROID_UPLOAD_KEYSTORE_B64" && exit 1)
           test -n "$SP" || (echo "Missing ANDROID_STORE_PASSWORD" && exit 1)
           test -n "$KP" || (echo "Missing ANDROID_KEY_PASSWORD" && exit 1)
@@ -93,24 +91,10 @@ jobs:
             echo "storeFile=../../keystore/upload-keystore.jks"
           } > android/key.properties
 
-      - name: Write Play service account JSON
-        env:
-          PLAY_JSON_B64: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON_B64 }}
+      - name: Build signed release AAB
         run: |
-          echo "$PLAY_JSON_B64" | base64 -d > "${{ runner.temp }}/play.json"
-
-      - name: Run Fastlane (Android)
-        working-directory: android
-        env:
-          PLAY_SERVICE_ACCOUNT_JSON_PATH: ${{ runner.temp }}/play.json
-        run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            bundle exec fastlane internal
-          elif [ "${{ inputs.lane }}" = "android_internal" ]; then
-            bundle exec fastlane internal
-          else
-            bundle exec fastlane production
-          fi
+          flutter pub get
+          flutter build appbundle --release
 
       - name: Upload release AAB artifact
         uses: actions/upload-artifact@v4
@@ -119,8 +103,32 @@ jobs:
           path: build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
 
+      - name: Upload to Google Play via Fastlane
+        working-directory: android
+        env:
+          PLAY_JSON_B64: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON_B64 }}
+          PLAY_SERVICE_ACCOUNT_JSON_PATH: ${{ runner.temp }}/play.json
+        run: |
+          if [ -z "$PLAY_JSON_B64" ]; then
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              echo "Missing PLAY_SERVICE_ACCOUNT_JSON_B64 secret" >&2
+              exit 1
+            fi
+            echo "PLAY_SERVICE_ACCOUNT_JSON_B64 not set yet — skipping Play Store upload."
+            echo "Download storm-desk-release-aab from workflow artifacts for initial Play Console upload, then add PLAY_SERVICE_ACCOUNT_JSON_B64."
+            exit 0
+          fi
+          echo "$PLAY_JSON_B64" | base64 -d > "${PLAY_SERVICE_ACCOUNT_JSON_PATH}"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            bundle exec fastlane internal
+          elif [ "${{ inputs.lane }}" = "android_internal" ]; then
+            bundle exec fastlane internal
+          else
+            bundle exec fastlane production
+          fi
+
       - name: Tag Release
-        if: success()
+        if: success() && secrets.PLAY_SERVICE_ACCOUNT_JSON_B64 != ''
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
           TIMESTAMP=$(date +'%Y%m%d%H%M%S')

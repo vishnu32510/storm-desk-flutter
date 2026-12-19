@@ -51,7 +51,8 @@ class StormDeskApp extends StatelessWidget {
           themeAnimationCurve: Curves.easeInOut,
           themeAnimationDuration: const Duration(milliseconds: 300),
           home: const BiometricLockGate(
-            promptReason: 'Authenticate with Face ID or Fingerprint to access Storm Desk',
+            promptReason:
+                'Authenticate with Face ID or Fingerprint to access Storm Desk',
             child: StormDeskHomeScreen(),
           ),
         );

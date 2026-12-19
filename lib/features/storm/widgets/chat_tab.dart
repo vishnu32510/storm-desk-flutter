@@ -105,7 +105,10 @@ class _ChatTabState extends State<ChatTab> {
                         message: 'New Chat',
                         child: IconButton(
                           onPressed: state.isAsking ? null : cubit.resetChat,
-                          icon: const Icon(Icons.add_comment_outlined, size: 20),
+                          icon: const Icon(
+                            Icons.add_comment_outlined,
+                            size: 20,
+                          ),
                           style: IconButton.styleFrom(
                             backgroundColor: colors.surfaceContainerHighest,
                           ),
@@ -484,9 +487,7 @@ class _TurnCardState extends State<_TurnCard> {
               TextButton.icon(
                 onPressed: () => setState(() => _showSql = !_showSql),
                 icon: Icon(
-                  _showSql
-                      ? Icons.code_off_rounded
-                      : Icons.data_object_rounded,
+                  _showSql ? Icons.code_off_rounded : Icons.data_object_rounded,
                   size: 14,
                 ),
                 label: Text('SQL (${resp.sqlQueries.length})'),

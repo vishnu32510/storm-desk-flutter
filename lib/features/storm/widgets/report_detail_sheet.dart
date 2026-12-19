@@ -54,7 +54,10 @@ List<({String text, bool highlighted})> buildHighlightedSegments(
   var cursor = 0;
   for (final (start, end) in merged) {
     if (start > cursor) {
-      segments.add((text: rawText.substring(cursor, start), highlighted: false));
+      segments.add((
+        text: rawText.substring(cursor, start),
+        highlighted: false,
+      ));
     }
     segments.add((text: rawText.substring(start, end), highlighted: true));
     cursor = end;
@@ -65,10 +68,7 @@ List<({String text, bool highlighted})> buildHighlightedSegments(
   return segments;
 }
 
-Future<void> showReportDetailSheet(
-  BuildContext context,
-  StormReport report,
-) {
+Future<void> showReportDetailSheet(BuildContext context, StormReport report) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -336,9 +336,8 @@ class _MetaTag extends StatelessWidget {
         const SizedBox(width: 4),
         Text(
           text,
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: colors.onSurfaceVariant),
         ),
       ],
     );

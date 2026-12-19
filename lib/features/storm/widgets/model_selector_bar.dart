@@ -23,9 +23,7 @@ class ModelSelectorBar extends StatelessWidget {
           width: double.infinity,
           decoration: BoxDecoration(
             color: colors.surface,
-            border: Border(
-              bottom: BorderSide(color: colors.outlineVariant),
-            ),
+            border: Border(bottom: BorderSide(color: colors.outlineVariant)),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: SingleChildScrollView(

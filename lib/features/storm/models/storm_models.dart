@@ -95,7 +95,9 @@ class ProviderCatalogItem extends Equatable {
     return ProviderCatalogItem(
       id: (json['id'] ?? '').toString(),
       label: (json['label'] ?? json['id'] ?? '').toString(),
-      defaultModel: (json['default_model'] ?? (models.isNotEmpty ? models.first.id : '')).toString(),
+      defaultModel:
+          (json['default_model'] ?? (models.isNotEmpty ? models.first.id : ''))
+              .toString(),
       models: models,
     );
   }
@@ -418,6 +420,9 @@ String formatCompactNumber(double? val, String suffix) {
   if (val == null) return '—';
   final numStr = val == val.roundToDouble()
       ? val.toInt().toString()
-      : val.toStringAsFixed(2).replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
+      : val
+            .toStringAsFixed(2)
+            .replaceFirst(RegExp(r'0+$'), '')
+            .replaceFirst(RegExp(r'\.$'), '');
   return '$numStr$suffix';
 }

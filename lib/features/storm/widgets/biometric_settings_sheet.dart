@@ -82,7 +82,9 @@ class _SecurityAndThemeSheetState extends State<_SecurityAndThemeSheet> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final biometricLabel = _types.isEmpty
-        ? (_supported ? 'Device Passcode / Biometrics' : 'Unavailable on simulator')
+        ? (_supported
+              ? 'Device Passcode / Biometrics'
+              : 'Unavailable on simulator')
         : _types.map((t) => t.name.toUpperCase()).join(', ');
 
     return Padding(
@@ -181,7 +183,10 @@ class _SecurityAndThemeSheetState extends State<_SecurityAndThemeSheet> {
                               Navigator.of(context).pop();
                               _biometrics.lock();
                             },
-                            icon: const Icon(Icons.lock_outline_rounded, size: 16),
+                            icon: const Icon(
+                              Icons.lock_outline_rounded,
+                              size: 16,
+                            ),
                             label: const Text('Lock App Now'),
                           ),
                         ),

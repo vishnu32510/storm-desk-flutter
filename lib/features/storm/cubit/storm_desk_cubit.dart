@@ -35,12 +35,7 @@ class StormDeskCubit extends Cubit<StormDeskState> {
         ),
       );
     } catch (e) {
-      emit(
-        state.copyWith(
-          isInitializing: false,
-          initError: e.toString(),
-        ),
-      );
+      emit(state.copyWith(isInitializing: false, initError: e.toString()));
     }
   }
 
@@ -71,7 +66,9 @@ class StormDeskCubit extends Cubit<StormDeskState> {
   }
 
   void showAllReports() {
-    emit(state.copyWith(clearActiveTurnIndex: true, clearSelectedReportId: true));
+    emit(
+      state.copyWith(clearActiveTurnIndex: true, clearSelectedReportId: true),
+    );
   }
 
   void selectReport(String? reportId) {

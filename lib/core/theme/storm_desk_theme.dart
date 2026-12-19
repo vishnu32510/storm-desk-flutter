@@ -41,9 +41,7 @@ class StormDeskColors {
     if (t.contains('flood') || t.contains('rain')) {
       return const Color(0xFF2563EB); // blue
     }
-    if (t.contains('wildfire') ||
-        t.contains('heat') ||
-        t.contains('drought')) {
+    if (t.contains('wildfire') || t.contains('heat') || t.contains('drought')) {
       return const Color(0xFFEA580C); // orange
     }
     if (t.contains('wind') || t.contains('dust')) {

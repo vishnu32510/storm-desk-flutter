@@ -36,10 +36,7 @@ class AppConstants {
   }
 
   static const List<({String label, String prompt})> starterQuestions = [
-    (
-      label: 'Deadliest Storms',
-      prompt: 'Which storms had the most deaths?',
-    ),
+    (label: 'Deadliest Storms', prompt: 'Which storms had the most deaths?'),
     (
       label: 'Highest Damage',
       prompt: 'What is the total property damage and which report is highest?',
@@ -48,10 +45,7 @@ class AppConstants {
       label: 'Trees / Homes',
       prompt: 'Show reports mentioning trees falling on homes.',
     ),
-    (
-      label: 'Biggest Hail',
-      prompt: 'What was the largest hail reported?',
-    ),
+    (label: 'Biggest Hail', prompt: 'What was the largest hail reported?'),
     (
       label: 'Refusal Check',
       prompt: 'What will the weather be in Texas tomorrow?',

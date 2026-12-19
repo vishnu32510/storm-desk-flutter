@@ -8,11 +8,20 @@ import 'package:storm_desk_flutter/features/storm/widgets/report_detail_sheet.da
 void main() {
   group('Gemini model allowlist', () {
     test('keeps 3.1, 3.5, and helium models and excludes high-demand preview models', () {
-      expect(AppConstants.isAllowedGeminiModel('gemini-3.1-flash-lite'), isTrue);
-      expect(AppConstants.isAllowedGeminiModel('gemini-3.5-flash-lite'), isTrue);
+      expect(
+        AppConstants.isAllowedGeminiModel('gemini-3.1-flash-lite'),
+        isTrue,
+      );
+      expect(
+        AppConstants.isAllowedGeminiModel('gemini-3.5-flash-lite'),
+        isTrue,
+      );
       expect(AppConstants.isAllowedGeminiModel('gemini-helium'), isTrue);
 
-      expect(AppConstants.isAllowedGeminiModel('gemini-3-flash-preview'), isFalse);
+      expect(
+        AppConstants.isAllowedGeminiModel('gemini-3-flash-preview'),
+        isFalse,
+      );
       expect(AppConstants.isAllowedGeminiModel('gemini-3.6-flash'), isFalse);
       expect(AppConstants.isAllowedGeminiModel('gemini-3.8-flash'), isFalse);
       expect(AppConstants.isAllowedGeminiModel('gemini-4-hydrogen'), isFalse);
@@ -49,7 +58,10 @@ void main() {
         'raw_text': 'Three fatalities were noted with this tornado.',
       });
       expect(mapped.hasCoordinates, isTrue);
-      expect(StormDeskColors.eventColor(mapped.eventType), const Color(0xFFDC2626));
+      expect(
+        StormDeskColors.eventColor(mapped.eventType),
+        const Color(0xFFDC2626),
+      );
     });
   });
 

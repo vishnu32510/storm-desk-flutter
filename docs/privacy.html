@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy | Storm Desk</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --border: #e2e8f0;
+        --code-bg: #f1f5f9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #020617;
+          --card: #0f172a;
+          --text: #f8fafc;
+          --muted: #94a3b8;
+          --accent: #3b82f6;
+          --border: #1e293b;
+          --code-bg: #1e293b;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 860px;
+        margin: 32px auto;
+        padding: 0 20px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      nav {
+        margin-bottom: 16px;
+        font-size: 0.9rem;
+      }
+      nav a { margin-right: 14px; text-decoration: none; font-weight: 600; }
+      h1, h2, h3 { line-height: 1.25; margin-top: 0; }
+      h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+      h2 { margin-top: 1.5rem; }
+      p, li { color: var(--muted); }
+      a { color: var(--accent); }
+      .meta { font-size: 0.95rem; color: var(--muted); margin-bottom: 1rem; }
+      code {
+        background: var(--code-bg);
+        padding: 2px 6px;
+        border-radius: 6px;
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article class="card">
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="terms.html">Terms</a>
+          <a href="support.html">Support</a>
+        </nav>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Last updated: December 19, 2026</p>
+        <p>
+          This Privacy Policy explains how Storm Desk ("we", "our", or "us") handles information
+          when you use the Storm Desk mobile application (<code>dev.vishnupriyan.stormdesk</code>).
+        </p>
+
+        <h2>1) Information We Collect</h2>
+        <h3>No account or personal profile required</h3>
+        <ul>
+          <li>Storm Desk does not require account registration, login, or collection of your name, email address, phone number, or location.</li>
+        </ul>
+
+        <h3>Queries you submit</h3>
+        <ul>
+          <li>Plain-English questions you type in the app are sent to our backend API to query the public-domain NOAA storm report dataset and return grounded answers, matching reports, and verbatim citations.</li>
+          <li>Temporary in-memory chat session IDs are used during multi-turn ADK Chat sessions so follow-up questions keep context, and are cleared when you start a new chat or when the server restarts.</li>
+        </ul>
+
+        <h3>Local device preferences</h3>
+        <ul>
+          <li>Your selected appearance theme (Storm Light, Storm Dark, or System) and Biometric App Lock preference are stored strictly locally on your device.</li>
+        </ul>
+
+        <h2>2) Biometric Data (Face ID / Fingerprint)</h2>
+        <ul>
+          <li>Optional Biometric App Lock uses your operating system's native authentication APIs (Apple Face ID / Touch ID via LocalAuthentication and Android BiometricPrompt).</li>
+          <li>Storm Desk never accesses, collects, stores, or transmits your biometric templates or device passcode. Only a local pass/fail confirmation is returned by the operating system.</li>
+        </ul>
+
+        <h2>3) Third-Party Services</h2>
+        <p>Storm Desk interacts with the following third-party services to deliver core functionality:</p>
+        <ul>
+          <li><strong>Google Cloud Run:</strong> Hosts the Storm Desk API and public-domain NOAA storm report database.</li>
+          <li><strong>AI Model Providers (Google Gemini API / Groq API):</strong> Your submitted storm question is processed by the selected model provider to translate your question into read-only SQL queries and grounded summaries. Please avoid including sensitive personal or confidential policyholder information in your queries.</li>
+          <li><strong>OpenStreetMap:</strong> Map tiles displayed in the Storm Map tab are loaded directly from OpenStreetMap tile servers, which receive standard network request metadata (such as IP address and user agent).</li>
+        </ul>
+
+        <h2>4) Data Retention &amp; Sharing</h2>
+        <ul>
+          <li>We do not sell, rent, or trade your personal information.</li>
+          <li>We do not run third-party advertising SDKs or cross-app tracking.</li>
+          <li>Standard operational server logs (such as request latency and error diagnostics) may be retained temporarily by our cloud host to keep the service reliable.</li>
+        </ul>
+
+        <h2>5) Security</h2>
+        <p>
+          All network communication between the app and the Storm Desk API is encrypted in transit over HTTPS/TLS.
+          While we use reasonable safeguards, no electronic transmission is guaranteed to be 100% secure.
+        </p>
+
+        <h2>6) Children's Privacy</h2>
+        <p>
+          Storm Desk is designed for general informational and insurance underwriting analysis and is not directed to
+          children under 13 (or the minimum age required in your jurisdiction). We do not knowingly collect personal
+          information from children.
+        </p>
+
+        <h2>7) Your Choices</h2>
+        <ul>
+          <li>Tap <strong>New Chat</strong> at any time to clear your active conversation session.</li>
+          <li>Enable or disable Biometric App Lock at any time in the in-app Security &amp; Appearance menu.</li>
+          <li>Uninstalling the app removes all locally stored preferences from your device.</li>
+        </ul>
+
+        <h2>8) Changes to This Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time. Updates will be reflected by changing
+          the "Last updated" date on this page.
+        </p>
+
+        <h2>9) Contact</h2>
+        <p>
+          For privacy questions, contact:
+          <a href="mailto:vishnu32510@gmail.com">vishnu32510@gmail.com</a>
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

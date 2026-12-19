@@ -1,7 +1,7 @@
 name: storm_desk_flutter
 description: "Storm Desk Flutter mobile client — source-grounded NOAA storm underwriting Q&A with map, table, theme switcher, and biometric app lock."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: '>=3.13.1 <4.0.0'

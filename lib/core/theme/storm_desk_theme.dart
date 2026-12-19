@@ -120,6 +120,24 @@ class StormDeskTheme {
         backgroundColor: StormDeskColors.surfaceLight,
         indicatorColor: StormDeskColors.primaryLight.withValues(alpha: 0.14),
         surfaceTintColor: Colors.transparent,
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return IconThemeData(
+            color: selected
+                ? StormDeskColors.primaryLight
+                : StormDeskColors.textSecondaryLight,
+          );
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            fontSize: 12,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: selected
+                ? StormDeskColors.primaryLight
+                : StormDeskColors.textSecondaryLight,
+          );
+        }),
       ),
     ),
   );
@@ -183,6 +201,24 @@ class StormDeskTheme {
         backgroundColor: StormDeskColors.surfaceDark,
         indicatorColor: StormDeskColors.primaryDark.withValues(alpha: 0.2),
         surfaceTintColor: Colors.transparent,
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return IconThemeData(
+            color: selected
+                ? StormDeskColors.primaryDark
+                : StormDeskColors.textSecondaryDark,
+          );
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            fontSize: 12,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: selected
+                ? StormDeskColors.primaryDark
+                : StormDeskColors.textSecondaryDark,
+          );
+        }),
       ),
     ),
   );

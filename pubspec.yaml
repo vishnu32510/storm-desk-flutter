@@ -1,0 +1,46 @@
+name: storm_desk_flutter
+description: "Storm Desk Flutter mobile client — source-grounded NOAA storm underwriting Q&A with map, table, theme switcher, and biometric app lock."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.13.1 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Reused modular packages from code_store (core, theme, biometrics only)
+  code_store_core:
+    path: packages/code_store_core
+  code_store_theme:
+    path: packages/code_store_theme
+  code_store_biometrics:
+    path: packages/code_store_biometrics
+
+  # State management & DI
+  bloc: ^9.2.1
+  flutter_bloc: ^9.1.1
+  equatable: ^2.1.0
+  get_it: ^9.2.1
+
+  # Network, Config & Formatting
+  dio: ^5.11.0
+  flutter_dotenv: ^6.0.1
+  intl: ^0.20.2
+
+  # Free OpenStreetMap Map (matches web Leaflet stack, zero API keys)
+  flutter_map: ^8.2.2
+  latlong2: ^0.9.1
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
